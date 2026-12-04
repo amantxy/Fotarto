@@ -32,6 +32,10 @@ export default function FotartoWeb() {
     return n;
   });
   const [ejecucion, setEjecucion] = useState(0);
+  // «A dónde vamos» tiene dos páginas: 1 Transformación digital y 2 Nuevas mejoras
+  const [paginaVamos, setPaginaVamos] = useState(1);
+  useEffect(() => { if (activeTab !== 'A dónde vamos') setPaginaVamos(1); }, [activeTab]);
+  const irPaginaVamos = (n) => { setPaginaVamos(n); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const irA = (tab) => { setActiveTab(tab); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
   // Portada de entrada: 'visible' -> 'saliendo' (animación) -> 'oculta'
@@ -244,6 +248,7 @@ export default function FotartoWeb() {
         {/* --- SECCIÓN: A DONDE VAMOS --- */}
         {activeTab === 'A dónde vamos' && (
           <section className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+            {paginaVamos === 2 ? <Mejoras key="pag2" agenda={agenda} /> : (<div key="pag1" className="animate-in">
             <h2 className="text-3xl md:text-5xl font-playfair font-bold text-[#00E5FF] mb-8">Transformación Digital</h2>
             <div className="text-lg text-[#8D93AB] mb-12 max-w-4xl">
               <p>
@@ -282,6 +287,27 @@ export default function FotartoWeb() {
             <div className="mt-10 md:mt-16">
               <EjemploReal setAgenda={setAgenda} onProcesar={() => { setEjecucion((n) => n + 1); document.getElementById('proceso')?.scrollIntoView({ behavior: 'smooth' }); }} />
             </div>
+            </div>)}
+
+            {/* Selector de páginas de «A dónde vamos» */}
+            <nav aria-label="Páginas de A dónde vamos" className="mt-12 md:mt-16 pt-8 border-t border-[#8D93AB]/30">
+              <p className="text-center text-xs uppercase tracking-[0.3em] text-[#8D93AB] mb-4">Página {paginaVamos} de 2</p>
+              <div className="flex items-stretch justify-center gap-2 sm:gap-3">
+                <button type="button" onClick={() => irPaginaVamos(1)} disabled={paginaVamos === 1} aria-label="Página anterior"
+                  className="hidden sm:block px-3 sm:px-4 rounded-full border border-[#8D93AB]/40 text-[#8D93AB] hover:text-white hover:border-[#8D93AB] disabled:opacity-30 disabled:pointer-events-none transition-colors">←</button>
+                {[{ n: 1, t: 'Transformación digital', c: 'Transformación' }, { n: 2, t: 'Nuevas mejoras', c: 'Mejoras' }].map(({ n, t, c }) => (
+                  <button key={n} type="button" onClick={() => irPaginaVamos(n)} aria-label={`Página ${n}: ${t}`} aria-current={paginaVamos === n ? 'page' : undefined}
+                    className={`flex items-center gap-2 px-3 sm:px-5 py-2 rounded-full border text-sm sm:text-base font-semibold transition-all ${paginaVamos === n
+                      ? 'border-[#00E5FF] bg-[#00E5FF]/10 text-[#00E5FF] glow-box'
+                      : 'border-[#8D93AB]/40 text-[#8D93AB] hover:text-white hover:border-[#8D93AB]'}`}>
+                    <span className={`w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs font-bold ${paginaVamos === n ? 'bg-[#00E5FF] text-[#0B0C10]' : 'bg-[#151720] text-[#8D93AB]'}`}>{n}</span>
+                    <span className="whitespace-nowrap sm:hidden">{c}</span><span className="whitespace-nowrap hidden sm:inline">{t}</span>
+                  </button>
+                ))}
+                <button type="button" onClick={() => irPaginaVamos(2)} disabled={paginaVamos === 2} aria-label="Página siguiente"
+                  className="hidden sm:block px-3 sm:px-4 rounded-full border border-[#8D93AB]/40 text-[#8D93AB] hover:text-white hover:border-[#8D93AB] disabled:opacity-30 disabled:pointer-events-none transition-colors">→</button>
+              </div>
+            </nav>
           </section>
         )}
 
@@ -307,7 +333,9 @@ export default function FotartoWeb() {
         )}
 
         {/* --- SECCIÓN: NUEVAS MEJORAS --- */}
-        {activeTab === 'Nuevas mejoras' && <Mejoras />}
+        {activeTab === 'Nuevas mejoras' && (
+          <section className="animate-in fade-in slide-in-from-bottom-4 duration-700"><Mejoras agenda={agenda} /></section>
+        )}
 
         {/* --- SECCIÓN: TU ESTUDIO (simulador de luz) --- */}
         {activeTab === 'Tu estudio' && (
