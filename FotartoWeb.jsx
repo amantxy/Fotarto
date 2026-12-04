@@ -52,7 +52,6 @@ export default function FotartoWeb() {
     'De dónde venimos',
     'A dónde vamos',
     'Nuestro Estudio',
-    'Nuevas mejoras',
     'Tu estudio',
     'Tu Funko 3D',
     'Tarifas',
@@ -148,7 +147,7 @@ export default function FotartoWeb() {
           </div>
           
           {/* Tabs */}
-          <nav className="no-scrollbar flex lg:justify-center gap-2 lg:gap-1 xl:gap-3 w-full lg:w-auto overflow-x-auto lg:overflow-visible px-1 py-1">
+          <nav className="no-scrollbar flex lg:justify-center gap-2 lg:gap-1.5 xl:gap-3 w-full lg:w-auto overflow-x-auto lg:overflow-visible px-1 py-1">
             {tabs.map((tab) => (
               <button
                 key={tab}
@@ -157,7 +156,7 @@ export default function FotartoWeb() {
                   e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={`shrink-0 whitespace-nowrap px-3 lg:px-2 xl:px-3 2xl:px-4 py-1.5 md:py-2 text-sm 2xl:text-base font-semibold transition-all duration-300 rounded-full border 
+                className={`shrink-0 whitespace-nowrap px-3 py-1.5 md:py-2 xl:px-4 text-sm xl:text-base font-semibold transition-all duration-300 rounded-full border 
                   ${activeTab === tab 
                     ? 'border-[#00E5FF] bg-[#00E5FF]/10 text-[#00E5FF] glow-box' 
                     : 'border-transparent text-[#8D93AB] hover:text-white hover:border-[#8D93AB]/50'
@@ -330,11 +329,6 @@ export default function FotartoWeb() {
 
             <Zonas onReservar={() => irA('Contacto')} />
           </section>
-        )}
-
-        {/* --- SECCIÓN: NUEVAS MEJORAS --- */}
-        {activeTab === 'Nuevas mejoras' && (
-          <section className="animate-in fade-in slide-in-from-bottom-4 duration-700"><Mejoras agenda={agenda} /></section>
         )}
 
         {/* --- SECCIÓN: TU ESTUDIO (simulador de luz) --- */}
