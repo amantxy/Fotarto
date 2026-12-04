@@ -3,6 +3,7 @@ import {
   Send, CalendarDays, ShieldCheck, Gauge, PackageSearch, MessageCircle, FileText, Workflow, Search,
   Accessibility, CreditCard, PenLine, Boxes, BarChart3, ShoppingBag, Images, Bot, Languages, Sparkles,
 } from 'lucide-react';
+import EjemplosMejoras from './EjemplosMejoras.jsx';
 
 // Nuevas mejoras propuestas para Fotarto (cada una lleva el código de su tarjeta en el kanban del proyecto)
 const BLOQUES = [
@@ -57,13 +58,13 @@ const ESTILO_PRIORIDAD = {
   Baja: 'bg-[#8D93AB]/15 text-[#8D93AB] border border-[#8D93AB]/40',
 };
 
-export default function Mejoras() {
+export default function Mejoras({ agenda }) {
   const [filtro, setFiltro] = useState('todas');
   const lista = filtro === 'todas' ? MEJORAS : MEJORAS.filter((m) => m.bloque === filtro);
   const cuenta = (p) => MEJORAS.filter((m) => m.prioridad === p).length;
 
   return (
-    <section className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="animate-in">
       <h2 className="text-3xl md:text-5xl font-playfair font-bold text-[#00E5FF] mb-4">Nuevas mejoras</h2>
       <p className="text-lg text-[#8D93AB] mb-8 max-w-4xl leading-relaxed">
         Fotarto no deja de evolucionar. Estas son las próximas mejoras que hemos propuesto para la web y el estudio,
@@ -79,6 +80,11 @@ export default function Mejoras() {
           </div>
         ))}
       </div>
+
+      {/* Ejemplos interactivos */}
+      <EjemplosMejoras agenda={agenda} />
+
+      <h3 className="text-2xl md:text-3xl font-playfair font-bold text-white mb-4">Todas las mejoras</h3>
 
       {/* Filtros */}
       <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 mb-6" role="group" aria-label="Filtrar mejoras">
@@ -117,6 +123,6 @@ export default function Mejoras() {
           datos, flujo y automatización.
         </p>
       </div>
-    </section>
+    </div>
   );
 }
